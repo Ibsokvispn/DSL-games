@@ -1,0 +1,12 @@
+game tictactoe {
+  board: 3 x 3
+  players: 2
+  pieces:
+    "X":("X", 3, RED, ),
+    "O":("O", 3, RED, ) 
+  placement:
+    initialisation: (a1, "X"), (b1, "X")
+    // piece_choice: (1, "X"), (2, "O")
+  end: 
+    align: 3
+}
