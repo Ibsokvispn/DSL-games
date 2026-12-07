@@ -1,0 +1,3 @@
+Il s'agit du tic tac toe classic. Le but du jeu est de placer trois de vos symboles (X ou O) en ligne, que ce soit horizontalement, verticalement ou en diagonale, avant votre adversaire.
+Le jeu se joue sur une grille de 3x3 cases. Les joueurs jouent à tour de rôle, en plaçant leur symbole dans une case vide. Le premier joueur à aligner trois symboles gagne la partie.
+Si toutes les cases sont remplies sans qu'aucun joueur n'ait réussi à aligner trois symboles, la partie se termine par un match nul.
