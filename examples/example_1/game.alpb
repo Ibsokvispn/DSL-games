@@ -1,0 +1,31 @@
+// Test for covergage, maximal example
+game Name {
+  board: 10 x 31
+  players: 20
+  pieces:
+    "Name1":("X", 3, RED, ),
+    "Name2":("O", 20, BLUE, ),
+    "Name3":("Y", 1, YELLOW, ),
+    "Name4":("Z", 4, PURPLE, ),
+    "Name5":("W", 200, GREEN, ),
+    "Name6":("V", 5, PINK, ),
+    "Name7":("U", 6, LIGHT_BROWN, ),
+    "Name8":("T", 7, DARK_BROWN, ),
+    "Name9":("S", 8, WHITE, ),
+    "Name10":("R", 9, BLACK, )
+  placement:
+    initialisation: (a1, "Name1"), (b1, "Name2")
+    piece_choice: (bb22, "Name1"), (c3, "Name2"), (d3, "Name3"), (e4, "Name4"), (f5, "Name5"), (g6, "Name6"), (h7, "Name7"), (i8, "Name8"), (j9, "Name9"), (k10, "Name10")
+    placement_phase: (aa1, "Name1"), (b1, "Name2"), (b2, "Name1"), (c3, "Name2"), (d3, "Name3"), (e4, "Name4"), (f5, "Name5"), (g6, "Name6"), (h7, "Name7"), (i8, "Name8"), (j9, "Name9"), (k10, "Name10")
+  end: 
+    align: 3
+    doesShareProperty
+  moves:
+    aa22
+    bb11
+    a1
+    b2
+    a2
+    a3
+    c4+
+}

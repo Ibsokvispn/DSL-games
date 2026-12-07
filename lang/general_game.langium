@@ -7,7 +7,7 @@ entry Game:
         'pieces' ':'  pieces+=Piece (',' pieces+=Piece)*
         ('placement' ':' phase+=PhaseRules+)?
         'end' ':' endCondition=EndCondition
-        ('moves' ':' '[' (moves+=MovePlayer1 moves+=MovePlayer2)* (moves+=MovePlayer1)? ']')?
+        ('moves' ':' (moves+=MovePlayer1 moves+=MovePlayer2)* (moves+=MovePlayer1)? )?
     '}';
 
 Board:
@@ -45,7 +45,7 @@ Piece:
 
 EndCondition:
     'align' ':' align=INT
-    (condition?=('doesShareProperty' | 'doesNotShareProperty')?)?;
+    (condition?='doesShareProperty')?;
 
 
 MovePlayer1:
@@ -53,10 +53,10 @@ MovePlayer1:
 MovePlayer2:
     case=Square (won?='+')?;
 
-terminal Square: /[a-z][1-9]/;
+terminal Square: /[a-z]+[1-9][0-9]*/;
 terminal STRING: /"[^"]*"/;
 terminal INT: /[1-9][0-9]*/;
-terminal PhaseID: 'initialisation' | 'piece_choice' | 'placement';
+terminal PhaseID: 'initialisation' | 'piece_choice' | 'placement_phase';
 terminal ID: /[a-zA-Z_][a-zA-Z0-9_]*/;
 
 
