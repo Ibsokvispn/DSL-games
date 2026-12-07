@@ -1,0 +1,8 @@
+game {
+  board: 10 x 31
+  players: 20
+  pieces:
+    "Name1":("X", 3, RED, )
+  end: 
+    align: 3
+}

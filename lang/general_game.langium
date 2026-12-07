@@ -55,7 +55,7 @@ MovePlayer2:
 
 terminal Square: /[a-z]+[1-9][0-9]*/;
 terminal STRING: /"[^"]*"/;
-terminal INT: /[1-9][0-9]*/;
+terminal INT: /[0-9]+/;
 terminal PhaseID: 'initialisation' | 'piece_choice' | 'placement_phase';
 terminal ID: /[a-zA-Z_][a-zA-Z0-9_]*/;
 

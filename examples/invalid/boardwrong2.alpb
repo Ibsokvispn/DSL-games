@@ -1,0 +1,8 @@
+game Noboard {
+  players: 20
+  board: 10 10
+  pieces:
+    "Name1":("X", 3, RED, )
+  end: 
+    align: 3
+}

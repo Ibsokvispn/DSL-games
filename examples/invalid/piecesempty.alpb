@@ -1,0 +1,6 @@
+game Name {
+  board: 10 x 31
+  players: 2
+  end: 
+    align: 3
+}

@@ -1,0 +1,7 @@
+game Name {
+  board: 10 x 31
+  pieces:
+    "Name1":("X", 3, RED, )
+  end: 
+    align: 3
+}
