@@ -1,0 +1,16 @@
+{
+    "projectName": "AlignmentProblem",
+    "languages": [
+        {
+            "id": "alignment-problem",
+            "grammar": "src/alignment-problem.langium",
+            "fileExtensions": [
+                ".alpb"
+            ],
+            "textMate": {
+                "out": "syntaxes/alignment-problem.tmLanguage.json"
+            }
+        }
+    ],
+    "out": "src/generated"
+}
