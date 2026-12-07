@@ -1,0 +1,10 @@
+// error: line 7
+// Color not in the list of colors is not allowed
+game Name {
+  board: 10 x 31
+  players: 2
+  pieces:    
+    "X":("X",1, NOTACOLOR,),
+  end: 
+    align: 3
+}

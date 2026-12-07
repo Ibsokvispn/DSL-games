@@ -1,0 +1,11 @@
+// error: line 7
+// missing piece name in the pieces list is not allowed
+game Name {
+  board: 10 x 31
+  players: 2
+  pieces:    
+    :("X", 3, RED, ),
+    "O": ("O", , RED, )
+  end: 
+    align: 3
+}

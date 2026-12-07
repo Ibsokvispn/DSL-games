@@ -1,15 +1,11 @@
+// error: line 7
+// piece name with number is not allowed
 game Name {
   board: 10 x 31
   players: 2
   pieces:    
-    :("X", 3, RED, ),
-    "X":("X",,),
-    "X":(,,)
-    "X":(),
-    "X",
-    "X":("X",1, NOTACOLOR,),
     1: ("X", 3, RED, ),
-    :(, , RED, ),
+    "X": ("X", 3, RED, )
   end: 
     align: 3
 }

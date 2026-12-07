@@ -1,3 +1,5 @@
+// error: line 9
+// pieces not referenced in the placement list is not allowed
 game Name {
   board: 10 x 31
   players: 2

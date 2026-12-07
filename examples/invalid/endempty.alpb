@@ -1,0 +1,8 @@
+// error: line 8
+// missing end is not allowed
+game Name {
+  board: 10 x 31
+  players: 2
+  pieces:
+    "Name1":("X", 3, RED, )
+}

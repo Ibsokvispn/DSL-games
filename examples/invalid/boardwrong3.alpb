@@ -1,3 +1,4 @@
+// missing board size is not allowed
 game Noboard {
   players: 20
   board: x 10

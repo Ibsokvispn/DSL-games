@@ -1,3 +1,5 @@
+// error: line 4
+// missing board is not allowed
 game Noboard {
   players: 20
   pieces:
