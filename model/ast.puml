@@ -1,0 +1,88 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide empty methods
+
+enum BoardShape {
+    custom
+    rectangle
+    square
+}
+
+class Game {
+    $type: 'Game'
+    name: string
+    playerCount: string
+}
+
+class Board {
+    $type: 'Board'
+    width: string
+    height: string
+    shape: BoardShape [0..1]
+}
+
+class CellEffect {
+    $type: 'CellEffect'
+    x: string
+    y: string
+    effect: string
+}
+
+class EndCondition {
+    $type: 'EndCondition'
+    align: string
+    condition: boolean
+}
+
+abstract class MoveAlternative <<union>>
+
+class MovePlayer1 {
+    $type: 'MovePlayer1'
+    case: string
+    won: boolean
+}
+
+class MovePlayer2 {
+    $type: 'MovePlayer2'
+    case: string
+    won: boolean
+}
+
+class PhaseRules {
+    $type: 'PhaseRules'
+    phase: string
+}
+
+class Piece {
+    $type: 'Piece'
+    name: string
+    symbole: string
+    number: string
+    color: string
+    caracteristic: string [*]
+}
+
+class POS {
+    $type: 'POS'
+    case: string
+}
+
+class Rule {
+    $type: 'Rule'
+    then: string
+    when: string
+}
+
+Game "1" *-- "1" Board : board
+Game "1" *-- "1" EndCondition : endCondition
+Game "1" *-- "0..*" PhaseRules : phase
+Game "1" *-- "1..*" Piece : pieces
+Game "1" *-- "0..*" MoveAlternative : moves
+Board "1" *-- "0..*" CellEffect : cellEffects
+PhaseRules "1" *-- "1..*" POS : pos
+
+POS "0..*" --> "1" Piece : piece
+
+MovePlayer1 --|> MoveAlternative
+MovePlayer2 --|> MoveAlternative
+@enduml
