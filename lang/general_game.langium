@@ -11,9 +11,9 @@ entry Game:
     '}';
 
 Board:
-  width=INT 'x' height=INT
-  ('shape' shape=BoardShape)?
-  ('cell-effects' '{' cellEffects+=CellEffect+ '}')?;
+    width=INT 'x' height=INT
+    ('shape' shape=BoardShape)?
+    ('cell-effects' '{' cellEffects+=CellEffect+ '}')?;
 
 BoardShape returns string:
     'square' | 'rectangle' | 'custom';
@@ -24,7 +24,8 @@ CellEffect:
 PhaseRules:
     phase=PhaseID ':' pos+=POS (',' pos+=POS)*;
 
-POS: '(' case=Square ',' piece=[Piece:STRING] ')';
+POS:
+    '(' case=Square ',' piece=[Piece:STRING] ')';
 
 Rule:
     '(' (
@@ -32,7 +33,7 @@ Rule:
         'then' then=STRING
     )')';
 
-terminal COLOR: "RED" | "BLUE" | "YELLOW" | "PURPLE" | "GREEN" | "PINK" | "LIGHT_BROWN" | "DARK_BROWN" | "WHITE" | "BLACK" ;
+terminal COLOR: "RED" | "BLUE" | "YELLOW" | "PURPLE" | "GREEN" | "PINK" | "LIGHT_BROWN" | "DARK_BROWN" | "WHITE" | "BLACK";
 
 Piece:
     name=STRING ':' '(' symbole=STRING ','
@@ -44,7 +45,7 @@ Piece:
 
 EndCondition:
     'align' ':' align=INT
-    (condition?=('doesShareCondition' | 'doesNotShareCondition')?)?;
+    (condition?=('doesShareProperty' | 'doesNotShareProperty')?)?;
 
 
 MovePlayer1:
