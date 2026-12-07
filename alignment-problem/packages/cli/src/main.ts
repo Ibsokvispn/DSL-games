@@ -20,6 +20,12 @@ export const generateAction = async (fileName: string, opts: GenerateOptions): P
     console.log(chalk.green(`JavaScript code generated successfully: ${generatedFilePath}`));
 };
 
+export const astAction = async (fileName: string): Promise<void> => {
+    const services = createAlignmentProblemServices(NodeFileSystem).AlignmentProblem;
+    const model = await extractAstNode<Game>(fileName, services);
+    console.log(services.serializer.JsonSerializer.serialize(model, { space: 2, refText: true }));
+};
+
 export type GenerateOptions = {
     destination?: string;
 }
@@ -36,6 +42,12 @@ export default function(): void {
         .option('-d, --destination <dir>', 'destination directory of generating')
         .description('generates JavaScript code that prints the game name')
         .action(generateAction);
+
+    program
+        .command('ast')
+        .argument('<file>', `source file (possible file extensions: ${fileExtensions})`)
+        .description('prints the AST as JSON')
+        .action(astAction);
 
     program.parse(process.argv);
 }
