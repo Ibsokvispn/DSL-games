@@ -1,3 +1,4 @@
+// error: line 5
 // missing 'x' in the board size is not allowed
 game Noboard {
   players: 20
