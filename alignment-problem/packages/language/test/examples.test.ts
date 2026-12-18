@@ -35,7 +35,26 @@ async function assertModelErrors(modelText: string): Promise<void> {
 
     const parserErrors = document.parseResult.parserErrors;
     const diagnostics = (document.diagnostics ?? []).filter(diagnostic => diagnostic.severity === 1);
-    expect(parserErrors.length + diagnostics.length).toBeGreaterThan(0);
+    const expectedLine = modelText.match(/^\/\/ error: line (\d+)$/m);
+    const expectedMessage = modelText.match(/^\/\/ message: (.+)$/m);
+
+    expect(expectedLine, 'Invalid examples must declare the expected error line').not.toBeNull();
+    expect(expectedMessage, 'Invalid examples must declare an expected error message').not.toBeNull();
+
+    const errors = [
+        ...parserErrors.map(error => ({ line: error.token.startLine, message: error.message })),
+        ...diagnostics.map(diagnostic => ({
+            line: diagnostic.range.start.line + 1,
+            message: typeof diagnostic.message === 'string' ? diagnostic.message : diagnostic.message.value
+        }))
+    ];
+    const line = Number(expectedLine![1]);
+    const message = expectedMessage![1];
+
+    expect(
+        errors.some(error => error.line === line && error.message.includes(message)),
+        `Expected an error on line ${line} containing "${message}", received: ${JSON.stringify(errors)}`
+    ).toBe(true);
 }
 
 describe('Valid example programs', () => {

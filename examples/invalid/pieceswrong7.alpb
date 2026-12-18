@@ -1,5 +1,5 @@
 // error: line 7
-// Piece with missing properties is not allowed
+// message: Expecting token of type ':' but found `,`.
 game Name {
   board: 10 x 31
   players: 2

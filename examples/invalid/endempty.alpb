@@ -1,5 +1,5 @@
 // error: line 8
-// missing end is not allowed
+// message: Expecting token of type 'end' but found `}`.
 game Name {
   board: 10 x 31
   players: 2

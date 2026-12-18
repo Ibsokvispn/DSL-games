@@ -1,5 +1,5 @@
-// error: line 7
-// trailing comma in the pieces list is not allowed
+// error: line 8
+// message: Expecting token of type 'STRING' but found `end`.
 game Name {
   board: 10 x 31
   players: 2

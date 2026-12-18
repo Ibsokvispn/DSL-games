@@ -1,5 +1,5 @@
 // error: line 6
-// empty pieces list is not allowed
+// message: Expecting token of type 'pieces' but found `end`.
 game Name {
   board: 10 x 31
   players: 2

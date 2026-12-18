@@ -1,7 +1,8 @@
-// missing 'x' in the board size is not allowed
+// error: line 4
+// message: Expecting token of type 'x' but found `10`.
 game Noboard {
-  players: 20
   board: 10 10
+  players: 20
   pieces:
     "Name1":("X", 3, RED, )
   end: 

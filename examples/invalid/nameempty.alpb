@@ -1,5 +1,5 @@
 // error: line 3
-// empty game name is not allowed
+// message: Expecting token of type 'ID' but found `{`.
 game {
   board: 10 x 31
   players: 20

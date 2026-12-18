@@ -1,5 +1,5 @@
-// error: line 5
-// player with missing properties is not allowed
+// error: line 6
+// message: Expecting token of type 'INT' but found `pieces`.
 game Name {
   board: 10 x 31
   players:

@@ -1,8 +1,8 @@
 // error: line 5
-// missing board size is not allowed
+// message: Expecting token of type 'INT' but found `players`.
 game Noboard {
-  players: 20
   board: 10 x 
+  players: 20
   pieces:
     "Name1":("X", 3, RED, )
   end: 

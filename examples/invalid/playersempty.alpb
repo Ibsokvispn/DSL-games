@@ -1,5 +1,5 @@
 // error: line 5
-// missing players is not allowed
+// message: Expecting token of type 'players' but found `pieces`.
 game Name {
   board: 10 x 31
   pieces:

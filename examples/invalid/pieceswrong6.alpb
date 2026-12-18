@@ -1,5 +1,5 @@
 // error: line 7
-// Color not in the list of colors is not allowed
+// message: Expecting token of type 'COLOR' but found `NOTACOLOR`.
 game Name {
   board: 10 x 31
   players: 2

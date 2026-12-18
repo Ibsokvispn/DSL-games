@@ -1,5 +1,5 @@
 // error: line 7
-// missing piece name in the pieces list is not allowed
+// message: Expecting token of type 'STRING' but found `:`.
 game Name {
   board: 10 x 31
   players: 2
