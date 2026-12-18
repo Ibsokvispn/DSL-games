@@ -17,10 +17,15 @@ const invalidPrograms = fs.readdirSync(path.join(examplesDirectory, 'invalid'))
     .filter(file => file.endsWith('.alpb'))
     .map(file => path.join('invalid', file));
 
-async function assertModelNoErrors(modelText: string): Promise<Game> {
+async function buildModel(modelText: string) {
     const services = createAlignmentProblemServices(EmptyFileSystem).AlignmentProblem;
     const document = await parseDocument(services, modelText);
     await services.shared.workspace.DocumentBuilder.build([document], { validation: true });
+    return document;
+}
+
+async function assertModelNoErrors(modelText: string): Promise<Game> {
+    const document = await buildModel(modelText);
 
     expect(document.parseResult.parserErrors).toHaveLength(0);
     expect((document.diagnostics ?? []).filter(diagnostic => diagnostic.severity === 1)).toHaveLength(0);
@@ -29,9 +34,7 @@ async function assertModelNoErrors(modelText: string): Promise<Game> {
 }
 
 async function assertModelErrors(modelText: string): Promise<void> {
-    const services = createAlignmentProblemServices(EmptyFileSystem).AlignmentProblem;
-    const document = await parseDocument(services, modelText);
-    await services.shared.workspace.DocumentBuilder.build([document], { validation: true });
+    const document = await buildModel(modelText);
 
     const parserErrors = document.parseResult.parserErrors;
     const diagnostics = (document.diagnostics ?? []).filter(diagnostic => diagnostic.severity === 1);
@@ -57,6 +60,17 @@ async function assertModelErrors(modelText: string): Promise<void> {
     ).toBe(true);
 }
 
+function validationModel(board: string, piece: string): string {
+    return `game Example {
+  board: ${board}
+  players: 2
+  pieces:
+    ${piece}
+  end:
+    align: 3
+}`;
+}
+
 describe('Valid example programs', () => {
     test.each(validPrograms)('%s', async file => {
         await assertModelNoErrors(read(file));
@@ -66,5 +80,58 @@ describe('Valid example programs', () => {
 describe('Invalid example programs', () => {
     test.each(invalidPrograms)('%s', async file => {
         await assertModelErrors(read(file));
+    });
+});
+
+describe('Board and piece validation', () => {
+    // Verifie les règles de validation
+    test.each([
+        {
+            description: 'rejects a zero board width',
+            board: '0 x 3',
+            piece: '"X":("X", 1, RED, )',
+            line: 2,
+            message: 'Board width must be greater than zero.'
+        },
+        {
+            description: 'rejects a zero board height',
+            board: '3 x 0',
+            piece: '"X":("X", 1, RED, )',
+            line: 2,
+            message: 'Board height must be greater than zero.'
+        },
+        {
+            description: 'rejects a zero piece quantity',
+            board: '3 x 3',
+            piece: '"X":("X", 0, RED, )',
+            line: 5,
+            message: 'Piece quantity must be greater than zero.'
+        },
+        {
+            description: 'rejects an empty piece name',
+            board: '3 x 3',
+            piece: '"":("X", 1, RED, )',
+            line: 5,
+            message: 'Piece name must not be empty.'
+        },
+        {
+            description: 'rejects an empty piece symbol',
+            board: '3 x 3',
+            piece: '"X":("", 1, RED, )',
+            line: 5,
+            message: 'Piece symbol must not be empty.'
+        }
+    ])('$description', async ({ board, piece, line, message }) => {
+        const document = await buildModel(validationModel(board, piece));
+        expect(document.parseResult.parserErrors).toHaveLength(0);
+
+        const errors = (document.diagnostics ?? [])
+            .filter(diagnostic => diagnostic.severity === 1)
+            .map(diagnostic => ({
+                line: diagnostic.range.start.line + 1,
+                message: typeof diagnostic.message === 'string' ? diagnostic.message : diagnostic.message.value
+            }));
+
+        expect(errors).toContainEqual({ line, message });
     });
 });
