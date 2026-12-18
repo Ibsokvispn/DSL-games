@@ -12,7 +12,7 @@
         "langium:generate": "npm run --workspace packages/language langium:generate",
         "langium:watch": "npm run --workspace packages/language langium:watch",
         "test": "npm run --workspace packages/language test",
-        "check": "npm run langium:generate && npm run build --workspaces && npm run test --workspaces"
+        "check": "npm run langium:generate && npm run build && npm run test"
     },
     "devDependencies": {
         "@types/node": "~20.19.43",
